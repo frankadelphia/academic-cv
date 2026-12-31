@@ -11,7 +11,7 @@ enableRobotsTXT = true
   location = 'Philadelphia, PA'
 
 [params.homepage]
-  sections = ["hero", "news", "cv", "substack"]
+  sections = ["hero", "news", "cv", "writing"]
 
   [params.homepage.hero]
     enable = true
@@ -22,6 +22,7 @@ enableRobotsTXT = true
     enable = true
     layout = "news"
     title = "Recent Work"
+    limit = 5
   
   [params.homepage.CV]
     enable = true
@@ -29,13 +30,10 @@ enableRobotsTXT = true
     title = "Curriculum Vitae"
     button = "View my CV"
 
-  [params.homepage.substack]
+  [params.homepage.writing]
     enable = true
-    layout = "substack"
+    layout = "grid"
     title = "Writing"
-    feed = "https://bryantburkhart.substack.com/feed"
-    coming_soon = "Coming soon."
-    limit = 5
 
 
 [markup]
