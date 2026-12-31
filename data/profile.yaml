@@ -1,0 +1,14 @@
+# Profile
+name: "Bryant Burkhart"
+title: "Phd Student working on comprehensive exams"
+summary: >
+  I work at the intersection of ~~political theology and racial capitalism~~ in American Christianity.
+affiliation: "Drew Theological School"
+profile_image: "images/profile.jpeg"
+profile_layout: "classic" # Options: "modern" or "classic"
+profile_image_style: "rectangle" # Options: "circle" or "rectangle"	 
+highlights_title: "Currently exploring:"
+list:
+  - "the practical wisdom  _(phronesis)_  of labor"
+  - "American Christian Socialist theologies of economy"
+  - "Theological approaches to Racial Capitalism"

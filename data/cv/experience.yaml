@@ -1,0 +1,37 @@
+- university: "Drew University PREP at East Jersey State Prison"
+  date: "Fall 2026"
+  position: "Teaching Assistant"
+  supervisor: "supervised by Dr. Stephen Moore"
+  location: "Madison, NJ"
+  includeInCV: true
+  responsibilities: |
+    - Planned, taught, and led three classes. 
+    - Assisted in grading of student response essays.
+    - Coordinated and facilitated transportation for Drew students. 
+
+- university: "Drew University"
+  date: "Fall 2025"
+  position: "Teaching Assistant"
+  supervisor: "supervised by Dr. Chris Boesel"
+  location: "Madison, NJ"
+  includeInCV: true
+  responsibilities: |
+    - Assisted in class planning. 
+    - Led two small groups in weekly discussion about class material. 
+    - Graded quarterly student papers for 14 students. 
+
+- university: "Eastern University"
+  date: "Spring 2024"
+  position: "Adjunct Professor"
+  location: "St. Davids, PA"
+  includeInCV: true
+  responsibilities: |
+    - BIB100- Intro to the Bible 
+
+- university: "Eastern University"
+  date: "Fall 2023"
+  position: "Adjunct Professor"
+  location: "St. Davids, PA"
+  includeInCV: true
+  responsibilities: |
+    - THEO210- Intro to Christian Spirituality 

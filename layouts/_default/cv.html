@@ -1,0 +1,82 @@
+{{ define "main" }}
+<style>
+  .cv-shell { padding: 2rem 0 4rem; }
+  .cv-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .cv-columns > .markdown-body { max-width: none; margin: 0; }
+  .markdown-body h2 { scroll-margin-top: 6.5rem; }
+
+  /* "On this page" column */
+  .cv-toc {
+    position: sticky;
+    top: 6.5rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-surface-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .cv-toc-title {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .cv-toc ul { list-style: none; margin: 0; padding: 0; }
+  .cv-toc li { margin: 0.4rem 0; }
+  .cv-toc ul ul { padding-left: 0.9rem; }
+  .cv-toc a { color: var(--color-muted); text-decoration: none; }
+  .cv-toc a:hover, .cv-toc a:focus-visible { color: var(--color-primary); }
+  .cv-toc a.active { color: var(--color-primary); font-weight: 600; }
+
+  /* Narrow screens: drop the column and let the content use the full width */
+  @media (max-width: 960px) {
+    .cv-columns { display: block; }
+    .cv-toc { display: none; }
+  }
+</style>
+<div class="cv-shell">
+  <a class="article-back" href="{{ site.Home.RelPermalink }}">← Back</a>
+  <header class="article-head">
+    <h1 class="article-title">{{ .Title }}</h1>
+  </header>
+  <div class="cv-columns">
+    <article class="article-content markdown-body">
+      {{ .Content }}
+    </article>
+    {{ with .TableOfContents }}
+    <aside class="cv-toc" aria-label="On this page">
+      <p class="cv-toc-title">On this page</p>
+      {{ . }}
+    </aside>
+    {{ end }}
+  </div>
+</div>
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.cv-toc a'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var byId = {};
+    links.forEach(function (a) { byId[decodeURIComponent(a.hash.slice(1))] = a; });
+    function activate(a) {
+      links.forEach(function (l) { l.classList.remove('active'); });
+      if (a) a.classList.add('active');
+    }
+    activate(links[0]);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) activate(byId[e.target.id]); });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var h = document.getElementById(id);
+      if (h) io.observe(h);
+    });
+  })();
+</script>
+{{ end }}

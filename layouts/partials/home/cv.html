@@ -1,0 +1,20 @@
+<section id="cv" class="cv section-block">
+  <div class="section-heading">
+    <span class="bar"></span>
+    <div><h2>{{ with $.Config.title }}{{ . }}{{ else }}CV{{ end }}</h2></div>
+  </div>
+  <a class="cv-button" href="{{ "cv/" | relURL }}">{{ with $.Config.button }}{{ . }}{{ else }}View my CV{{ end }} →</a>
+</section>
+<style>
+  .cv-button {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 999px;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .cv-button:hover, .cv-button:focus-visible { background: var(--color-surface-muted); }
+</style>

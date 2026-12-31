@@ -1,0 +1,104 @@
+{{- /* Only the first shortcode on the page emits the CSS. Stateless, so it survives hugo server rebuilds. */ -}}
+{{- if eq .Ordinal 0 -}}
+<style>
+  /* ---- Shared by every CV section ---- */
+  .timeline-container .title { font-weight: 700;}
+  .timeline-container .subtitle, 
+  .timeline-container .supervisor { color: var(--color-muted); }
+  .timeline-container .content ul { margin: 0.4rem 0 0; }
+  .timeline .dot-prefix::before {
+    content: "";
+    display: inline-block;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    margin: 0 0.4rem 0.15rem 0.2rem;
+    background: currentColor;
+  }
+  .markdown-body h2 {
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: 0.1rem;
+    margin-bottom: 1rem;
+  }
+  /* ---- Plain entries: Education, Volunteer (date on the right, no line) ---- */
+  .timeline.education .timeline-container,
+  .timeline.volunteer .timeline-container {
+    margin-bottom: 1rem;
+    overflow: auto;
+    line-height: 1.5;
+  }
+  .timeline.education .timeline-date,
+  .timeline.volunteer .timeline-date {
+    float: right;
+    margin-left: 1rem;
+    color: var(--color-muted);
+  }
+
+  /* ---- Vertical timeline: Experience, Presentations ----
+     Content on the left, dates in the middle, line + dots on the far right. */
+  .timeline.experience,
+  .timeline.presentations {
+    --tl-date: 7rem;      /* width of the date column */
+    --tl-gutter: 1.75rem; /* space the line sits in, at the right edge */
+    margin: 1.1rem 0 2.5rem;
+  }
+  .timeline.experience .timeline-container ,
+  .timeline.presentations .timeline-container {
+    position: relative;
+    display: flex;
+    padding-right: var(--tl-gutter);
+    padding-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .timeline.experience .timeline-container:last-child,
+  .timeline.presentations .timeline-container:last-child { padding-bottom: 0; }
+  .timeline.experience .timeline-content,
+  .timeline.presentations .timeline-content {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .timeline.experience .timeline-date,
+  .timeline.presentations .timeline-date {
+    order: 2;
+    flex: 0 0 var(--tl-date);
+    margin-left: 1rem;
+    text-align: right;
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    padding-top: 0.1rem;
+  }
+  /* the vertical line */
+  .timeline.experience .timeline-container::before,
+  .timeline.presentations .timeline-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(var(--tl-gutter) / 2 - 1px);
+    width: 2px;
+    background: var(--color-secondary);
+  }
+  /* the dot on the line */
+  .timeline.experience .timeline-container::after,
+  .timeline.presentations .timeline-container::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    right: calc(var(--tl-gutter) / 2 - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--color-bg);
+    box-sizing: border-box;
+  }
+  @media (max-width: 600px) {
+    .timeline.experience, .timeline.presentations {
+      --tl-date: 5rem;
+      --tl-gutter: 1.5rem;
+    }
+  }
+</style>
+{{- end -}}

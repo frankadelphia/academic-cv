@@ -1,0 +1,74 @@
+{{ $section := .Section }}
+{{ $config := .Config }}
+{{ $title := default "Writing" (index $config "title") }}
+{{ $feed := index $config "feed" }}
+{{ $limit := int (default 5 (index $config "limit")) }}
+{{ $items := slice }}
+{{ $homepage := "" }}
+{{ $soon := index $config "coming_soon" }}
+{{ $empty := false }}
+
+{{ with $feed }}
+  {{ $opts := dict "headers" (dict "User-Agent" "Mozilla/5.0 (compatible; Hugo site build)") }}
+  {{ with try (resources.GetRemote . $opts) }}
+    {{ with .Err }}
+      {{ warnf "substack: could not fetch %s: %s" $feed . }}
+    {{ else with .Value }}
+      {{ $data := . | transform.Unmarshal }}
+      {{/* Some Hugo versions keep the root element, some drop it: accept either. */}}
+      {{ $channel := $data.channel }}
+      {{ if not $channel }}{{ with $data.rss }}{{ $channel = .channel }}{{ end }}{{ end }}
+      {{ if $channel }}
+        {{ with $channel.link }}{{ if reflect.IsSlice . }}{{ $homepage = index . 0 }}{{ else }}{{ $homepage = . }}{{ end }}{{ end }}
+        {{ $raw := $channel.item }}
+        {{ if $raw }}
+          {{ if reflect.IsMap $raw }}{{ $raw = slice $raw }}{{ end }}
+          {{ range first $limit $raw }}
+            {{ $date := "" }}
+            {{ with try (time.AsTime .pubDate) }}{{ with .Value }}{{ $date = .Format "Jan 2, 2006" }}{{ end }}{{ end }}
+            {{ $items = $items | append (dict "title" .title "link" .link "date" $date "summary" (.description | default "" | plainify | truncate 220)) }}
+          {{ end }}
+        {{ else }}
+          {{ $empty = true }}
+          {{ if not $soon }}{{ warnf "substack: the feed at %s loaded but contains no posts yet" $feed }}{{ end }}
+        {{ end }}
+      {{ else }}
+        {{ $keys := slice }}
+        {{ if reflect.IsMap $data }}{{ range $k, $_ := $data }}{{ $keys = $keys | append $k }}{{ end }}{{ end }}
+        {{ warnf "substack: %s did not look like an RSS feed (top-level keys: %s)" $feed (delimit $keys ", ") }}
+      {{ end }}
+    {{ else }}
+      {{ warnf "substack: empty response from %s" $feed }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ $empty = true }}
+  {{ if not $soon }}{{ warnf "substack: no feed URL set under [params.homepage.%s]" $section }}{{ end }}
+{{ end }}
+
+{{ if or $items (and $empty $soon) }}
+<section id="{{ $section }}" class="substack section-block">
+  <div class="section-heading">
+    <span class="bar"></span>
+    <div><h2>{{ $title }}</h2></div>
+  </div>
+  <div class="news-list">
+    {{ if $items }}
+      {{ range $items }}
+      <article class="news-item">
+        <div class="news-date">{{ .date }}</div>
+        <div class="news-detail">
+          <p><a href="{{ .link }}" target="_blank" rel="noopener"><strong>{{ .title }}</strong></a>
+          {{ with .summary }}<br>{{ . }}{{ end }}</p>
+        </div>
+      </article>
+      {{ end }}
+    {{ else }}
+      <article class="news-item">
+        <div class="news-detail"><p><em>{{ $soon }}</em></p></div>
+      </article>
+    {{ end }}
+  </div>
+  {{ if $items }}{{ with $homepage }}<p><a class="text-link" href="{{ . }}" target="_blank" rel="noopener">All posts on Substack →</a></p>{{ end }}{{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,73 @@
+themesDir = "themes"
+baseURL = 'https://frankadelphia.github.io'
+locale = 'en-us'
+title = 'Bryant Burkhart'
+theme = 'celadon'
+enableRobotsTXT = true
+
+[params]
+  description = 'PhD Student'
+  email = 'bburkhart@drew.edu'
+  location = 'Philadelphia, PA'
+
+[params.homepage]
+  sections = ["hero", "news", "cv", "substack"]
+
+  [params.homepage.hero]
+    enable = true
+    layout = "hero"
+    title = "About"
+
+  [params.homepage.news]
+    enable = true
+    layout = "news"
+    title = "Recent Work"
+  
+  [params.homepage.CV]
+    enable = true
+    layout = "cv"
+    title = "Curriculum Vitae"
+    button = "View my CV"
+
+  [params.homepage.substack]
+    enable = true
+    layout = "substack"
+    title = "Writing"
+    feed = "https://bryantburkhart.substack.com/feed"
+    coming_soon = "Coming soon."
+    limit = 5
+
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        enableInShortcodes = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [
+            ["\\[", "\\]"],
+            ["$$", "$$"]
+          ]
+          inline = [
+            ["\\(", "\\)"],
+            ["$", "$"]
+          ]
+  [markup.highlight]
+    style = "friendly"
+    noClasses = false
+    lineNos = true
+    guessSyntax = true
+
+# ---------------------------------------------------------
+# CASCADING DEFAULTS
+# This applies settings to ALL files in the 'content' folder
+# ---------------------------------------------------------
+
+[[cascade]]
+  layout = "single"      # 1. The Rule: Use single.html
+  [cascade.target]
+    path = "/**"         # 2. The Scope: Inside any folder (** = "Recursive" - go as deep as you want)
+    kind = "page"        # 3. The Filter: But ONLY for regular text files (not list nor home pages)

@@ -1,0 +1,18 @@
+{{ partial "timeline-css.html" . }}
+{{ $data := hugo.Data.cv.presentations }}
+{{ with .Get "destination" }}
+  {{ if eq . "cv" }}{{ $data = where $data "includeInCV" true }}{{ end }}
+{{ end }}
+<div class="timeline presentations">
+  {{ range $data }}
+  <div class="timeline-container">
+    <span class="timeline-date">{{ .date }}</span>
+    <div class="timeline-content">
+      <div class="title">{{ .title }}</div>
+      <div class="subtitle">
+        <span>{{ .conference }}</span>{{ with .host }} <span class="dot-prefix"><em>{{ . }}</em></span>{{ end }}
+      </div>
+    </div>
+  </div>
+  {{ end }}
+</div>
