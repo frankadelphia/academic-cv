@@ -1,5 +1,5 @@
 themesDir = "themes"
-baseURL = 'https://frankadelphia.github.io'
+baseURL = 'https://www.bryantburkhart.com'
 locale = 'en-us'
 title = 'Bryant Burkhart'
 theme = 'celadon'
@@ -35,6 +35,11 @@ enableRobotsTXT = true
     layout = "grid"
     title = "Writing"
 
+[outputFormats.cvprint]
+  mediaType = "text/markdown"
+  baseName = "cv-print"
+  isPlainText = true
+  notAlternative = true
 
 [markup]
   [markup.goldmark]
@@ -62,6 +67,9 @@ enableRobotsTXT = true
   [caches]
     [caches.images]
       dir = ':cacheDir/images'
+
+
+
 
 # ---------------------------------------------------------
 # CASCADING DEFAULTS

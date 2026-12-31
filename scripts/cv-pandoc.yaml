@@ -1,0 +1,12 @@
+# Pandoc settings for the PDF CV (run via scripts/build.sh)
+from: commonmark_x        # same CommonMark rules Hugo uses, plus raw {=typst} blocks
+to: typst
+pdf-engine: typst
+metadata:
+  lang: en-US
+  papersize: us-letter
+  mainfont: "Libertinus Serif"   # bundled with Typst, so nothing extra to install
+  fontsize: 11pt
+  margin:
+    x: 0.9in
+    y: 0.8in

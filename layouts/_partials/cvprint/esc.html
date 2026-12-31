@@ -1,0 +1,6 @@
+{{- /* Escape text so Typst treats it literally inside raw {=typst} blocks. */ -}}
+{{- $s := . | string -}}
+{{- range slice "\\" "#" "$" "*" "_" "`" "<" ">" "@" "~" "[" "]" "/" -}}
+  {{- $s = replace $s . (printf "\\%s" .) -}}
+{{- end -}}
+{{- return $s -}}
