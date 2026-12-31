@@ -61,6 +61,10 @@ enableRobotsTXT = true
     lineNos = true
     guessSyntax = true
 
+  [caches]
+    [caches.images]
+      dir = ':cacheDir/images'
+
 # ---------------------------------------------------------
 # CASCADING DEFAULTS
 # This applies settings to ALL files in the 'content' folder
