@@ -10,6 +10,7 @@
   <div id="{{ or .Section `hero` }}" class="hero-copy hero-intro">
     {{ $name := partial "utils/enrich-text.html" $profile.name | markdownify }}
     <h1>{{ $name | safeHTML }}</h1>
+    {{ with $profile.subtitle }}<p class="meta hero-subtitle">{{ partial "utils/enrich-text.html" . | markdownify | safeHTML }}</p>{{ end }}
     <p class="meta">
       {{ partial "utils/enrich-text.html" $profile.title | markdownify | safeHTML }}<br>
       <span class="meta-affiliation">{{ partial "utils/enrich-text.html" $profile.affiliation | markdownify | safeHTML }}</span>
