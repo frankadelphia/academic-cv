@@ -112,10 +112,17 @@ jobs:
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
 
+      - name: Install pandoc and typst
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz | tar -xz --strip-components=2 -C "$HOME/.local/bin" pandoc-3.15/bin/pandoc
+          curl -sSL https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz | tar -xJ --strip-components=1 -C "$HOME/.local/bin" typst-x86_64-unknown-linux-musl/typst
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Build
         run: |
           echo "Building the project..."
-          hugo build \
+          bash ./scripts/build.sh \
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
